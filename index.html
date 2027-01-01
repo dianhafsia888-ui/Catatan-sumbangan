@@ -1225,11 +1225,12 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-mark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
-            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
-            <path d="m3.3 7 8.7 5 8.7-5"></path>
-            <path d="M12 22V12"></path>
+        <div class="brand-mark" style="background:linear-gradient(145deg,#faf6ec 0%,#ede4d1 100%);box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <rect x="8.5" y="2.2" width="7" height="3.2" rx="1.4" fill="#d9982a"></rect>
+            <rect x="4.5" y="4.5" width="15" height="16.5" rx="2.6" stroke="#142d4c" stroke-width="1.8" fill="#ffffff"></rect>
+            <path d="M12 15.2s-3.6-2.1-3.6-4.5a2 2 0 0 1 3.6-1.2 2 2 0 0 1 3.6 1.2c0 2.4-3.6 4.5-3.6 4.5Z" fill="#158a5c"></path>
+            <line x1="8.2" y1="18" x2="15.8" y2="18" stroke="#142d4c" stroke-width="1.6" stroke-linecap="round"></line>
           </svg>
         </div>
         <div class="brand-text">
@@ -1242,9 +1243,9 @@
       </div>
 
       <div class="topbar-actions">
-        <button type="button" class="hdr-btn" id="btnInstallApp" title="Instal aplikasi di HP" style="background:rgba(215,154,53,0.22);border-color:rgba(215,154,53,0.5);">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path><path d="M12 6v6"></path><path d="m9.5 9.5 2.5 2.5 2.5-2.5"></path></svg>
-          <span class="lbl">Instal HP</span>
+        <button type="button" class="hdr-btn" id="btnOpenRekapMenu" title="Buka menu rekap lengkap" style="background:rgba(21,138,92,0.28);border-color:rgba(76,195,138,0.55);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+          <span class="lbl">Rekap</span>
         </button>
         <button type="button" class="hdr-btn" id="btnCopyWa" title="Salin ringkasan untuk WhatsApp">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
@@ -1388,7 +1389,7 @@
 
       <!-- Right: Combined Rekap & Riwayat Panel -->
       <section class="panel" aria-label="Data sumbangan masuk">
-        <div class="panel-head">
+        <div class="panel-head" style="justify-content:space-between;">
           <div class="seg-tabs" role="tablist">
             <button type="button" class="seg-btn active" role="tab" data-tab="rekap" aria-selected="true">
               Total Barang
@@ -1403,6 +1404,10 @@
               <span class="seg-count" id="tabCountRiwayat">0</span>
             </button>
           </div>
+          <div class="search-wrap" style="flex:0 1 220px;min-width:165px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            <input class="input" id="globalDonorSearch" type="search" placeholder="Cari penyumbang..." style="height:34px;font-size:12.5px;" />
+          </div>
         </div>
 
         <div class="panel-body">
@@ -1411,7 +1416,7 @@
             <div class="toolbar">
               <div class="search-wrap">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-                <input class="input" id="searchRekap" type="search" placeholder="Cari nama barang..." />
+                <input class="input" id="searchRekap" type="search" placeholder="Cari nama barang atau nama penyumbang..." />
               </div>
               <select class="select" id="sortRekap" aria-label="Urutkan barang">
                 <option value="qty_desc">Jumlah Terbanyak</option>
@@ -1565,7 +1570,7 @@
     <div class="modal modal-wide">
       <div class="modal-head">
         <div>
-          <h3 class="modal-title" id="previewModalTitle">Pratinjau Sementara Laporan</h3>
+          <h3 class="modal-title" id="previewModalTitle">Menu Rekap &amp; Pratinjau Laporan</h3>
           <p style="font-size:11.5px;color:var(--text-muted);margin-top:1px;">Periksa hasil rekap sebelum disalin, diunduh, atau dicetak</p>
         </div>
         <button type="button" class="icon-btn" id="btnClosePreview" aria-label="Tutup">
@@ -1587,47 +1592,6 @@
         <button type="button" class="btn btn-outline btn-sm" id="btnPreviewCopyWa">Salin Teks WA</button>
         <button type="button" class="btn btn-outline btn-sm" id="btnPreviewPrint">Cetak A4</button>
         <button type="button" class="btn btn-primary btn-sm" id="btnPreviewDownloadCsv" style="width:auto;">Unduh CSV</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Install on Phone Modal -->
-  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
-    <div class="modal" style="max-width:440px;">
-      <div class="modal-head">
-        <h3 class="modal-title" id="installTitle">Instal Aplikasi di HP</h3>
-        <button type="button" class="icon-btn" id="btnCloseInstall" aria-label="Tutup">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-        </button>
-      </div>
-      <div class="modal-body" style="font-size:13px;line-height:1.55;">
-        <div id="installNativeBox" style="display:none;margin-bottom:14px;padding:12px;border-radius:12px;background:var(--success-soft);color:var(--success);">
-          <div style="font-weight:700;margin-bottom:6px;">Siap diinstal langsung!</div>
-          <button type="button" class="btn btn-primary btn-sm" id="btnTriggerInstall" style="width:100%;">Pasang ke Layar Utama Sekarang</button>
-        </div>
-
-        <div style="margin-bottom:12px;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-soft);">
-          <div style="font-weight:700;margin-bottom:4px;color:var(--text);">Android (Google Chrome)</div>
-          <ol style="padding-left:18px;color:var(--text-secondary);">
-            <li>Buka tautan aplikasi (GitHub Pages / Netlify) di <strong>Chrome</strong>.</li>
-            <li>Ketuk menu <strong>&#8942;</strong> (tiga titik) di pojok kanan atas.</li>
-            <li>Pilih <strong>Instal aplikasi</strong> atau <strong>Tambahkan ke layar utama</strong>.</li>
-            <li>Konfirmasi <strong>Instal</strong>—ikon aplikasi akan muncul di HP Anda.</li>
-          </ol>
-        </div>
-
-        <div style="padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-soft);">
-          <div style="font-weight:700;margin-bottom:4px;color:var(--text);">iPhone / iPad (Safari)</div>
-          <ol style="padding-left:18px;color:var(--text-secondary);">
-            <li>Buka tautan aplikasi di browser <strong>Safari</strong>.</li>
-            <li>Ketuk tombol <strong>Bagikan (Share)</strong> di bagian bawah layar.</li>
-            <li>Gulir lalu pilih <strong>Tambahkan ke Layar Utama</strong>.</li>
-            <li>Ketuk <strong>Tambah</strong> di pojok kanan atas.</li>
-          </ol>
-        </div>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="btn btn-outline btn-sm" id="btnDoneInstall">Mengerti</button>
       </div>
     </div>
   </div>
@@ -1981,7 +1945,7 @@
         const q = (document.getElementById('searchRekap').value || '').trim().toLowerCase();
         const sort = document.getElementById('sortRekap').value;
 
-        const list = totals.filter(t => !q || t.item.toLowerCase().includes(q) || t.unit.toLowerCase().includes(q));
+        const list = totals.filter(t => !q || t.item.toLowerCase().includes(q) || t.unit.toLowerCase().includes(q) || t.donors.some(d => d.name.toLowerCase().includes(q)));
         if (sort === 'qty_desc') list.sort((a, b) => b.totalQty - a.totalQty);
         else if (sort === 'qty_asc') list.sort((a, b) => a.totalQty - b.totalQty);
         else if (sort === 'name_asc') list.sort((a, b) => a.item.localeCompare(b.item, 'id'));
@@ -2552,7 +2516,18 @@
         // Header actions
         document.getElementById('themeToggle').addEventListener('click', toggleTheme);
         document.getElementById('btnCopyWa').addEventListener('click', () => copyTextRaw(buildWaText(), 'Ringkasan WA disalin!'));
+        document.getElementById('btnOpenRekapMenu').addEventListener('click', () => openPreviewModal('rekap'));
         document.getElementById('btnOpenPreview').addEventListener('click', () => openPreviewModal('penyumbang'));
+        document.getElementById('globalDonorSearch').addEventListener('input', e => {
+          const val = e.target.value;
+          document.getElementById('searchPenyumbang').value = val;
+          document.getElementById('searchRekap').value = val;
+          document.getElementById('searchRiwayat').value = val;
+          if (val.trim() && state.activeTab === 'rekap') switchTab('penyumbang');
+          renderRekap(computeTotals());
+          renderPenyumbang(computeDonors());
+          renderRiwayat(computeTotals());
+        });
         document.getElementById('btnPreviewPenyumbang').addEventListener('click', () => openPreviewModal('penyumbang'));
         document.getElementById('btnClosePreview').addEventListener('click', () => document.getElementById('previewModal').classList.remove('open'));
         document.getElementById('previewModal').addEventListener('click', e => {
@@ -2784,40 +2759,6 @@
           if (e.target.id === 'confirmModal') closeConfirm();
         });
       }
-
-      // ---------- PWA Install Prompt ----------
-      let deferredInstallPrompt = null;
-      window.addEventListener('beforeinstallprompt', e => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        const box = document.getElementById('installNativeBox');
-        if (box) box.style.display = 'block';
-      });
-      window.addEventListener('appinstalled', () => {
-        deferredInstallPrompt = null;
-        const box = document.getElementById('installNativeBox');
-        if (box) box.style.display = 'none';
-        toast('Aplikasi berhasil diinstal di perangkat!', 'success');
-      });
-
-      const installModal = document.getElementById('installModal');
-      document.getElementById('btnInstallApp').addEventListener('click', () => {
-        installModal.classList.add('open');
-      });
-      document.getElementById('btnCloseInstall').addEventListener('click', () => installModal.classList.remove('open'));
-      document.getElementById('btnDoneInstall').addEventListener('click', () => installModal.classList.remove('open'));
-      installModal.addEventListener('click', e => { if (e.target === installModal) installModal.classList.remove('open'); });
-      document.getElementById('btnTriggerInstall').addEventListener('click', async () => {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === 'accepted') {
-          toast('Menginstal aplikasi...', 'success');
-        }
-        deferredInstallPrompt = null;
-        document.getElementById('installNativeBox').style.display = 'none';
-        installModal.classList.remove('open');
-      });
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         window.addEventListener('load', () => {
