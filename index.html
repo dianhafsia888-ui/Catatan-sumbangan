@@ -928,6 +928,207 @@
       display: none;
     }
 
+    /* Item + Scan Row */
+    .row-item-scan {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-scan {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--navy);
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .btn-scan:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-scan svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .barcode-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .barcode-tag button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-weight: 800;
+      padding: 0 2px;
+    }
+
+    /* Scanner Viewfinder */
+    .scan-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #0b1220;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .scan-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .scan-box.active video {
+      display: block;
+    }
+
+    .scan-placeholder {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 20px;
+      font-size: 12.5px;
+    }
+
+    .scan-box.active .scan-placeholder {
+      display: none;
+    }
+
+    .scan-frame {
+      position: absolute;
+      inset: 16% 12%;
+      border: 2px solid rgba(228, 169, 70, 0.85);
+      border-radius: 12px;
+      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+      display: none;
+    }
+
+    .scan-box.active .scan-frame {
+      display: block;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      height: 2px;
+      background: #e4a946;
+      box-shadow: 0 0 10px #e4a946;
+      animation: scanMove 2s ease-in-out infinite;
+    }
+
+    @keyframes scanMove {
+      0%, 100% { top: 10%; }
+      50% { top: 88%; }
+    }
+
+    /* Donor Cards */
+    .donor-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .donor-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .donor-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .donor-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .donor-items-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .donor-item-chip {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .donor-item-chip strong {
+      color: var(--navy);
+    }
+
+    /* Preview Modal */
+    .modal-wide {
+      max-width: 780px;
+    }
+
+    .wa-preview {
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text);
+      max-height: 52vh;
+      overflow-y: auto;
+    }
+
+    .preview-scroll {
+      max-height: 52vh;
+      overflow-y: auto;
+    }
+
+    .seg-tabs {
+      flex-wrap: wrap;
+    }
+
     /* Responsive */
     @media (max-width: 900px) {
       .workspace {
@@ -1049,6 +1250,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
           <span class="lbl">Salin WA</span>
         </button>
+        <button type="button" class="hdr-btn" id="btnOpenPreview" title="Pratinjau laporan sebelum diunduh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          <span class="lbl">Pratinjau</span>
+        </button>
         <button type="button" class="hdr-btn" id="btnExportCsvTop" title="Unduh CSV / Excel">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
           <span class="lbl">CSV</span>
@@ -1123,7 +1328,14 @@
 
             <div class="field">
               <label class="label" for="inputItem">Nama Barang <span class="req">*</span></label>
-              <input class="input" id="inputItem" type="text" list="itemSuggestions" placeholder="Contoh: Beras, Mie Instan" required />
+              <div class="row-item-scan">
+                <input class="input" id="inputItem" type="text" list="itemSuggestions" placeholder="Contoh: Beras, Mie Instan" required />
+                <button type="button" class="btn-scan" id="btnOpenScan" title="Scan barcode atau QR produk">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><line x1="7" x2="7" y1="8" y2="16"></line><line x1="11" x2="11" y1="8" y2="16"></line><line x1="14" x2="14" y1="8" y2="16"></line><line x1="17" x2="17" y1="8" y2="16"></line></svg>
+                  <span>Scan</span>
+                </button>
+              </div>
+              <div id="activeBarcodeTag" style="display:none;"></div>
               <datalist id="itemSuggestions"></datalist>
               <div class="quick-chips" id="itemQuickChips"></div>
             </div>
@@ -1179,11 +1391,15 @@
         <div class="panel-head">
           <div class="seg-tabs" role="tablist">
             <button type="button" class="seg-btn active" role="tab" data-tab="rekap" aria-selected="true">
-              Total per Barang
+              Total Barang
               <span class="seg-count" id="tabCountRekap">0</span>
             </button>
+            <button type="button" class="seg-btn" role="tab" data-tab="penyumbang" aria-selected="false">
+              Penyumbang
+              <span class="seg-count" id="tabCountPenyumbang">0</span>
+            </button>
             <button type="button" class="seg-btn" role="tab" data-tab="riwayat" aria-selected="false">
-              Riwayat Masuk
+              Riwayat
               <span class="seg-count" id="tabCountRiwayat">0</span>
             </button>
           </div>
@@ -1207,7 +1423,19 @@
             <div id="rekapContainer"></div>
           </div>
 
-          <!-- TAB 2: Riwayat Masuk -->
+          <!-- TAB 2: Rekap per Penyumbang -->
+          <div class="tab-pane" id="pane-penyumbang">
+            <div class="toolbar">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                <input class="input" id="searchPenyumbang" type="search" placeholder="Cari nama penyumbang atau barang..." />
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btnPreviewPenyumbang" style="height:36px;">Pratinjau &amp; Unduh</button>
+            </div>
+            <div id="penyumbangContainer"></div>
+          </div>
+
+          <!-- TAB 3: Riwayat Masuk -->
           <div class="tab-pane" id="pane-riwayat">
             <div class="toolbar">
               <div class="search-wrap">
@@ -1261,6 +1489,7 @@
           </div>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn btn-outline btn-sm" id="btnExportRekapCsv">Total Barang</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnExportPenyumbangCsv">Penyumbang</button>
             <button type="button" class="btn btn-outline btn-sm" id="btnExportDetailCsv">Riwayat</button>
           </div>
         </div>
@@ -1284,6 +1513,80 @@
           </div>
           <button type="button" class="btn btn-danger btn-sm" id="btnClearAll">Reset Data</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scan Produk Modal -->
+  <div class="modal-backdrop" id="scanModal" role="dialog" aria-modal="true" aria-labelledby="scanModalTitle">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="scanModalTitle">Scan Barcode / QR Produk</h3>
+          <p style="font-size:11.5px;color:var(--text-muted);margin-top:1px;">Arahkan kamera ke barcode kemasan atau pilih foto</p>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseScan" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="scan-box" id="scanBox">
+          <video id="scanVideo" playsinline muted></video>
+          <div class="scan-frame"><div class="scan-line"></div></div>
+          <div class="scan-placeholder" id="scanPlaceholder">
+            Ketuk <strong>Mulai Kamera</strong> untuk scan langsung,<br/>atau pilih foto barcode produk.
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnStartCamera" style="flex:1;width:auto;">Mulai Kamera</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnScanPhoto" style="flex:1;">Pilih Foto</button>
+          <input type="file" id="fileScanImage" accept="image/*" capture="environment" style="display:none;" />
+        </div>
+
+        <div id="scanStatus" style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;min-height:18px;"></div>
+
+        <div class="divider" style="margin:10px 0 12px;"></div>
+
+        <div class="field" style="margin-bottom:0;">
+          <label class="label" for="inputManualBarcode">Atau ketik / tempel kode barcode</label>
+          <div class="row-item-scan">
+            <input class="input" id="inputManualBarcode" type="text" placeholder="Contoh: 8992761136027" style="height:36px;" />
+            <button type="button" class="btn btn-outline btn-sm" id="btnApplyBarcode" style="height:36px;">Pakai Kode</button>
+          </div>
+          <p style="font-size:11px;color:var(--text-muted);margin-top:6px;">Kode yang sudah pernah Anda simpan otomatis mengisi <strong>Nama Barang &amp; Satuan</strong> di scan berikutnya.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pratinjau & Unduh Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="previewModalTitle">Pratinjau Sementara Laporan</h3>
+          <p style="font-size:11.5px;color:var(--text-muted);margin-top:1px;">Periksa hasil rekap sebelum disalin, diunduh, atau dicetak</p>
+        </div>
+        <button type="button" class="icon-btn" id="btnClosePreview" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+          <div class="seg-tabs" id="previewTabs">
+            <button type="button" class="seg-btn active" data-ptab="penyumbang">Per Penyumbang</button>
+            <button type="button" class="seg-btn" data-ptab="rekap">Total Barang</button>
+            <button type="button" class="seg-btn" data-ptab="riwayat">Riwayat</button>
+            <button type="button" class="seg-btn" data-ptab="wa">Teks WA</button>
+          </div>
+        </div>
+        <div id="previewContent"></div>
+      </div>
+      <div class="modal-foot" style="flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnPreviewCopyWa">Salin Teks WA</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnPreviewPrint">Cetak A4</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnPreviewDownloadCsv" style="width:auto;">Unduh CSV</button>
       </div>
     </div>
   </div>
@@ -1356,6 +1659,7 @@
       const STORAGE_KEY = 'catat_sumbangan_barang_masuk_v1';
       const SETTINGS_KEY = 'catat_sumbangan_settings_v1';
       const THEME_KEY = 'catat_sumbangan_theme_v1';
+      const BARCODE_MAP_KEY = 'catat_sumbangan_barcodes_v1';
 
       const state = {
         entries: [],
@@ -1366,7 +1670,10 @@
         },
         editingId: null,
         activeTab: 'rekap',
-        expandedKeys: new Set()
+        previewTab: 'penyumbang',
+        expandedKeys: new Set(),
+        barcodeMap: {},
+        currentBarcode: ''
       };
 
       let pendingConfirm = null;
@@ -1461,6 +1768,14 @@
           } catch (e) {}
         }
 
+        const bRaw = getStorage(BARCODE_MAP_KEY);
+        if (bRaw) {
+          try {
+            const p = JSON.parse(bRaw);
+            if (p && typeof p === 'object') state.barcodeMap = p;
+          } catch (e) {}
+        }
+
         const t = getStorage(THEME_KEY);
         if (t === 'dark' || t === 'light') {
           document.documentElement.setAttribute('data-theme', t);
@@ -1521,6 +1836,86 @@
         }));
       }
 
+      function saveBarcodeMap() {
+        setStorage(BARCODE_MAP_KEY, JSON.stringify(state.barcodeMap));
+      }
+
+      function computeDonors() {
+        const map = new Map();
+        state.entries.forEach(e => {
+          const donor = (e.donor || '').trim();
+          const item = (e.item || '').trim();
+          const unit = (e.unit || 'pcs').trim();
+          const qty = Number(e.qty) || 0;
+          if (!donor) return;
+          const key = donor.toLowerCase().replace(/\s+/g, ' ');
+          if (!map.has(key)) {
+            map.set(key, { key, donor, entryCount: 0, lastDate: e.date || '', items: [] });
+          }
+          const rec = map.get(key);
+          rec.entryCount += 1;
+          if ((e.date || '') > rec.lastDate) rec.lastDate = e.date || '';
+          rec.items.push({ item, qty, unit, date: e.date || '', note: e.note || '' });
+        });
+        return Array.from(map.values()).sort((a, b) => a.donor.localeCompare(b.donor, 'id'));
+      }
+
+      function buildDonorReceiptText(d) {
+        const lines = ['*' + (state.settings.title || 'Tanda Terima Sumbangan') + '*'];
+        if (state.settings.org) lines.push(state.settings.org);
+        lines.push('', 'Penyumbang: *' + d.donor + '*');
+        lines.push('Rincian barang diterima:');
+        d.items.forEach((it, idx) => {
+          lines.push((idx + 1) + '. ' + it.item + ' — *' + formatNum(it.qty) + ' ' + it.unit + '*' + (it.date ? ' (' + formatDateID(it.date) + ')' : ''));
+        });
+        lines.push('', 'Terima kasih atas sumbangan dan kepeduliannya.');
+        return lines.join('\n');
+      }
+
+      function renderPenyumbang(donors) {
+        const el = document.getElementById('penyumbangContainer');
+        const q = (document.getElementById('searchPenyumbang').value || '').trim().toLowerCase();
+        const filtered = donors.filter(d => {
+          if (!q) return true;
+          if (d.donor.toLowerCase().includes(q)) return true;
+          return d.items.some(it => it.item.toLowerCase().includes(q));
+        });
+
+        if (filtered.length === 0) {
+          el.innerHTML =
+            '<div class="empty">' +
+              '<h3>' + (q ? 'Penyumbang tidak ditemukan' : 'Belum ada data penyumbang') + '</h3>' +
+              '<p>' + (q ? 'Coba kata kunci pencarian lain.' : 'Catatan yang Anda simpan akan otomatis dikelompokkan per nama penyumbang di sini.') + '</p>' +
+            '</div>';
+          return;
+        }
+
+        el.innerHTML = '<div class="item-list">' + filtered.map(d => {
+          // Aggregate same item+unit per donor
+          const agg = new Map();
+          d.items.forEach(it => {
+            const k = normKey(it.item, it.unit);
+            if (!agg.has(k)) agg.set(k, { item: it.item, unit: it.unit, qty: 0 });
+            agg.get(k).qty += it.qty;
+          });
+          const summaryItems = Array.from(agg.values());
+          return (
+            '<article class="donor-card">' +
+              '<div class="donor-card-head">' +
+                '<div>' +
+                  '<div class="donor-name">' + esc(d.donor) + '</div>' +
+                  '<div class="donor-sub">' + d.entryCount + ' catatan masuk &bull; Terakhir ' + esc(formatDateID(d.lastDate)) + '</div>' +
+                '</div>' +
+                '<button type="button" class="btn btn-outline btn-sm" data-copy-donor="' + esc(d.key) + '">Salin Rekap</button>' +
+              '</div>' +
+              '<div class="donor-items-list">' +
+                summaryItems.map(it => '<span class="donor-item-chip">' + esc(it.item) + ': <strong>' + formatNum(it.qty) + ' ' + esc(it.unit) + '</strong></span>').join('') +
+              '</div>' +
+            '</article>'
+          );
+        }).join('') + '</div>';
+      }
+
       function getUniqueDonors() {
         const set = new Set();
         state.entries.forEach(e => {
@@ -1554,10 +1949,13 @@
         document.getElementById('statTotalEntries').textContent = formatNum(state.entries.length);
 
         document.getElementById('tabCountRekap').textContent = totals.length;
+        const donors = computeDonors();
+        document.getElementById('tabCountPenyumbang').textContent = donors.length;
         document.getElementById('tabCountRiwayat').textContent = state.entries.length;
 
         renderSuggestions(totals);
         renderRekap(totals);
+        renderPenyumbang(donors);
         renderRiwayat(totals);
         renderSettingsInputs();
         renderPrint(totals);
@@ -1721,7 +2119,14 @@
             : '<tr><td colspan="4" style="text-align:center;">Belum ada data</td></tr>') +
           '</tbody></table>' +
 
-          '<h3 style="font-size:12.5px;margin:16px 0 4px;">B. Rincian Barang Masuk</h3>' +
+          '<h3 style="font-size:12.5px;margin:16px 0 4px;">B. Rekap per Penyumbang</h3>' +
+          '<table><thead><tr><th style="width:36px;text-align:center;">No</th><th>Nama Penyumbang</th><th style="text-align:center;">Transaksi</th><th>Rincian Barang</th></tr></thead><tbody>' +
+          (computeDonors().length
+            ? computeDonors().map((d, i) => '<tr><td style="text-align:center;">' + (i + 1) + '</td><td><strong>' + esc(d.donor) + '</strong></td><td style="text-align:center;">' + d.entryCount + 'x</td><td>' + d.items.map(it => esc(it.item) + ' (' + formatNum(it.qty) + ' ' + esc(it.unit) + ')').join(', ') + '</td></tr>').join('')
+            : '<tr><td colspan="4" style="text-align:center;">Belum ada data</td></tr>') +
+          '</tbody></table>' +
+
+          '<h3 style="font-size:12.5px;margin:16px 0 4px;">C. Rincian Barang Masuk</h3>' +
           '<table><thead><tr><th style="width:36px;text-align:center;">No</th><th>Tanggal</th><th>Nama Penyumbang</th><th>Nama Barang</th><th style="text-align:right;">Jumlah</th><th>Catatan</th></tr></thead><tbody>' +
           (sortedEntries.length
             ? sortedEntries.map((r, i) => '<tr><td style="text-align:center;">' + (i + 1) + '</td><td>' + esc(formatDateID(r.date)) + '</td><td>' + esc(r.donor) + '</td><td>' + esc(r.item) + '</td><td style="text-align:right;">' + formatNum(r.qty) + ' ' + esc(r.unit) + '</td><td>' + esc(r.note || '-') + '</td></tr>').join('')
@@ -1742,6 +2147,8 @@
         document.getElementById('btnSubmit').innerHTML =
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Simpan Sumbangan';
         document.getElementById('btnCancelEdit').style.display = 'none';
+        state.currentBarcode = '';
+        renderActiveBarcodeTag();
       }
 
       function startEdit(id) {
@@ -1869,6 +2276,272 @@
         toast('Contoh data berhasil dimuat.', 'success');
       }
 
+      function exportPenyumbangCsv() {
+        const donors = computeDonors();
+        if (!donors.length) return toast('Belum ada data untuk diekspor.');
+        const rows = [['No', 'Nama Penyumbang', 'Jumlah Transaksi', 'Tanggal Terakhir', 'Rincian Barang']];
+        donors.forEach((d, i) => {
+          const detail = d.items.map(it => it.item + ' ' + it.qty + ' ' + it.unit).join('; ');
+          rows.push([i + 1, d.donor, d.entryCount, d.lastDate, detail]);
+        });
+        downloadFile('\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\r\n'), 'rekap-penyumbang-' + todayISO() + '.csv', 'text/csv;charset=utf-8;');
+        toast('CSV rekap penyumbang diunduh.', 'success');
+      }
+
+      function buildWaText() {
+        const totals = computeTotals().sort((a, b) => b.totalQty - a.totalQty);
+        const donors = computeDonors();
+        const lines = ['*' + (state.settings.title || 'Laporan Sumbangan Barang Masuk') + '*'];
+        if (state.settings.org) lines.push(state.settings.org);
+        lines.push('Update: ' + formatDateID(todayISO()), '', '*Total Masing-Masing Barang:*');
+        if (totals.length === 0) {
+          lines.push('(Belum ada data)');
+        } else {
+          totals.forEach((t, i) => lines.push((i + 1) + '. ' + t.item + ': *' + formatNum(t.totalQty) + ' ' + t.unit + '* (' + t.donorCount + ' penyumbang)'));
+        }
+        lines.push('', '*Rekap per Penyumbang:*');
+        donors.forEach((d, i) => {
+          const agg = d.items.map(it => it.item + ' ' + formatNum(it.qty) + ' ' + it.unit).join(', ');
+          lines.push((i + 1) + '. ' + d.donor + ' — ' + agg);
+        });
+        lines.push('', 'Total penyumbang: ' + donors.length + ' orang', 'Total catatan masuk: ' + state.entries.length);
+        return lines.join('\n');
+      }
+
+      function copyTextRaw(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast(okMsg, 'success')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function openPreviewModal(tab) {
+        if (tab) state.previewTab = tab;
+        document.querySelectorAll('#previewTabs .seg-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-ptab') === state.previewTab);
+        });
+        renderPreviewContent();
+        document.getElementById('previewModal').classList.add('open');
+      }
+
+      function renderPreviewContent() {
+        const el = document.getElementById('previewContent');
+        const tab = state.previewTab;
+        const totals = computeTotals().sort((a, b) => b.totalQty - a.totalQty);
+        const donors = computeDonors();
+
+        if (tab === 'wa') {
+          el.innerHTML = '<div class="wa-preview">' + esc(buildWaText()) + '</div>';
+          document.getElementById('btnPreviewDownloadCsv').textContent = 'Unduh CSV Barang';
+          return;
+        }
+
+        if (tab === 'penyumbang') {
+          document.getElementById('btnPreviewDownloadCsv').textContent = 'Unduh CSV Penyumbang';
+          if (!donors.length) {
+            el.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:24px 0;">Belum ada data penyumbang untuk dipratinjau.</p>';
+            return;
+          }
+          el.innerHTML =
+            '<div class="preview-scroll"><div class="table-wrap"><table>' +
+              '<thead><tr><th class="text-center" style="width:42px;">No</th><th>Nama Penyumbang</th><th class="text-center">Masuk</th><th>Rincian Barang</th></tr></thead><tbody>' +
+              donors.map((d, i) => (
+                '<tr>' +
+                  '<td class="text-center">' + (i + 1) + '</td>' +
+                  '<td><strong>' + esc(d.donor) + '</strong></td>' +
+                  '<td class="text-center">' + d.entryCount + 'x</td>' +
+                  '<td>' + d.items.map(it => esc(it.item) + ' (' + formatNum(it.qty) + ' ' + esc(it.unit) + ')').join(', ') + '</td>' +
+                '</tr>'
+              )).join('') +
+            '</tbody></table></div></div>';
+          return;
+        }
+
+        if (tab === 'rekap') {
+          document.getElementById('btnPreviewDownloadCsv').textContent = 'Unduh CSV Barang';
+          if (!totals.length) {
+            el.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:24px 0;">Belum ada data barang untuk dipratinjau.</p>';
+            return;
+          }
+          el.innerHTML =
+            '<div class="preview-scroll"><div class="table-wrap"><table>' +
+              '<thead><tr><th class="text-center" style="width:42px;">No</th><th>Nama Barang</th><th class="text-right">Jumlah Total</th><th class="text-center">Penyumbang</th></tr></thead><tbody>' +
+              totals.map((t, i) => (
+                '<tr>' +
+                  '<td class="text-center">' + (i + 1) + '</td>' +
+                  '<td><strong>' + esc(t.item) + '</strong></td>' +
+                  '<td class="text-right"><span class="qty-badge">' + formatNum(t.totalQty) + ' ' + esc(t.unit) + '</span></td>' +
+                  '<td class="text-center">' + t.donorCount + ' orang</td>' +
+                '</tr>'
+              )).join('') +
+            '</tbody></table></div></div>';
+          return;
+        }
+
+        document.getElementById('btnPreviewDownloadCsv').textContent = 'Unduh CSV Riwayat';
+        if (!state.entries.length) {
+          el.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:24px 0;">Belum ada riwayat untuk dipratinjau.</p>';
+          return;
+        }
+        const sorted = state.entries.slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+        el.innerHTML =
+          '<div class="preview-scroll"><div class="table-wrap"><table>' +
+            '<thead><tr><th class="text-center" style="width:42px;">No</th><th>Tanggal</th><th>Penyumbang</th><th>Barang</th><th class="text-right">Jumlah</th></tr></thead><tbody>' +
+            sorted.map((r, i) => (
+              '<tr>' +
+                '<td class="text-center">' + (i + 1) + '</td>' +
+                '<td style="white-space:nowrap;">' + esc(formatDateID(r.date)) + '</td>' +
+                '<td><strong>' + esc(r.donor) + '</strong></td>' +
+                '<td>' + esc(r.item) + '</td>' +
+                '<td class="text-right">' + formatNum(r.qty) + ' ' + esc(r.unit) + '</td>' +
+              '</tr>'
+            )).join('') +
+          '</tbody></table></div></div>';
+      }
+
+      // ---------- Barcode / QR Scanner ----------
+      let scanStream = null;
+      let scanTimer = null;
+
+      function renderActiveBarcodeTag() {
+        const el = document.getElementById('activeBarcodeTag');
+        if (!state.currentBarcode) {
+          el.style.display = 'none';
+          el.innerHTML = '';
+          return;
+        }
+        el.style.display = 'block';
+        el.innerHTML = '<span class="barcode-tag">Kode: ' + esc(state.currentBarcode) + ' <button type="button" id="btnClearBarcodeTag" title="Lepas kode">&times;</button></span>';
+      }
+
+      function setScanStatus(msg) {
+        document.getElementById('scanStatus').textContent = msg;
+      }
+
+      function stopCamera() {
+        if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+        if (scanStream) {
+          scanStream.getTracks().forEach(t => t.stop());
+          scanStream = null;
+        }
+        const box = document.getElementById('scanBox');
+        const video = document.getElementById('scanVideo');
+        if (box) box.classList.remove('active');
+        if (video) video.srcObject = null;
+        const btn = document.getElementById('btnStartCamera');
+        if (btn) btn.textContent = 'Mulai Kamera';
+      }
+
+      async function handleDetectedCode(rawCode) {
+        const code = String(rawCode || '').trim();
+        if (!code) return;
+        stopCamera();
+        state.currentBarcode = code;
+        renderActiveBarcodeTag();
+
+        // 1. Check saved local barcode map first
+        if (state.barcodeMap[code]) {
+          const saved = state.barcodeMap[code];
+          document.getElementById('inputItem').value = saved.item;
+          if (saved.unit) document.getElementById('inputUnit').value = saved.unit;
+          document.getElementById('scanModal').classList.remove('open');
+          toast('Produk dikenali: ' + saved.item, 'success');
+          document.getElementById('inputQty').focus();
+          return;
+        }
+
+        // 2. Try public Open Food Facts lookup if online
+        setScanStatus('Kode terdeteksi: ' + code + '. Mencari nama produk...');
+        try {
+          const res = await fetch('https://world.openfoodfacts.org/api/v0/product/' + encodeURIComponent(code) + '.json');
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.status === 1 && data.product && data.product.product_name) {
+              const name = String(data.product.product_name).trim();
+              document.getElementById('inputItem').value = name;
+              document.getElementById('scanModal').classList.remove('open');
+              toast('Ditemukan: ' + name + ' (otomatis tersimpan)', 'success');
+              document.getElementById('inputQty').focus();
+              return;
+            }
+          }
+        } catch (err) {
+          // Offline or blocked; fall back gracefully
+        }
+
+        document.getElementById('scanModal').classList.remove('open');
+        toast('Kode ' + code + ' tersimpan. Ketik Nama Barang sekali saja.', 'success');
+        document.getElementById('inputItem').focus();
+      }
+
+      async function startCameraScan() {
+        if (scanStream) {
+          stopCamera();
+          setScanStatus('Kamera dihentikan.');
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          setScanStatus('Kamera tidak tersedia di tampilan ini. Gunakan "Pilih Foto" atau ketik kode manual.');
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+          scanStream = stream;
+          const video = document.getElementById('scanVideo');
+          video.srcObject = stream;
+          await video.play();
+          document.getElementById('scanBox').classList.add('active');
+          document.getElementById('btnStartCamera').textContent = 'Stop Kamera';
+
+          if ('BarcodeDetector' in window) {
+            const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'qr_code'] });
+            setScanStatus('Kamera aktif — arahkan ke barcode atau QR produk...');
+            scanTimer = setInterval(async () => {
+              if (!scanStream || video.readyState < 2) return;
+              try {
+                const codes = await detector.detect(video);
+                if (codes && codes.length > 0 && codes[0].rawValue) {
+                  handleDetectedCode(codes[0].rawValue);
+                }
+              } catch (e) {}
+            }, 350);
+          } else {
+            setScanStatus('Kamera aktif, tetapi browser ini belum mendukung deteksi barcode otomatis. Gunakan Chrome Android atau ketik kode.');
+          }
+        } catch (err) {
+          setScanStatus('Izin kamera ditolak/tidak tersedia. Gunakan "Pilih Foto" atau ketik kode manual.');
+        }
+      }
+
+      async function scanFromPhotoFile(file) {
+        if (!file) return;
+        if (!('BarcodeDetector' in window)) {
+          setScanStatus('Browser ini belum mendukung pembacaan barcode dari foto. Ketik kode manual di bawah.');
+          return;
+        }
+        try {
+          setScanStatus('Membaca kode dari foto...');
+          const img = new Image();
+          const url = URL.createObjectURL(file);
+          await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = url;
+          });
+          const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'qr_code'] });
+          const codes = await detector.detect(img);
+          URL.revokeObjectURL(url);
+          if (codes && codes.length > 0 && codes[0].rawValue) {
+            handleDetectedCode(codes[0].rawValue);
+          } else {
+            setScanStatus('Barcode tidak terbaca di foto tersebut. Pastikan foto terang dan fokus.');
+          }
+        } catch (err) {
+          setScanStatus('Gagal memproses foto barcode.');
+        }
+      }
+
       // ---------- Events ----------
       function bindEvents() {
         // Tabs
@@ -1878,7 +2551,61 @@
 
         // Header actions
         document.getElementById('themeToggle').addEventListener('click', toggleTheme);
-        document.getElementById('btnCopyWa').addEventListener('click', copyWA);
+        document.getElementById('btnCopyWa').addEventListener('click', () => copyTextRaw(buildWaText(), 'Ringkasan WA disalin!'));
+        document.getElementById('btnOpenPreview').addEventListener('click', () => openPreviewModal('penyumbang'));
+        document.getElementById('btnPreviewPenyumbang').addEventListener('click', () => openPreviewModal('penyumbang'));
+        document.getElementById('btnClosePreview').addEventListener('click', () => document.getElementById('previewModal').classList.remove('open'));
+        document.getElementById('previewModal').addEventListener('click', e => {
+          if (e.target.id === 'previewModal') e.target.classList.remove('open');
+        });
+        document.querySelectorAll('#previewTabs .seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => openPreviewModal(btn.getAttribute('data-ptab')));
+        });
+        document.getElementById('btnPreviewCopyWa').addEventListener('click', () => copyTextRaw(buildWaText(), 'Ringkasan WA disalin!'));
+        document.getElementById('btnPreviewPrint').addEventListener('click', () => {
+          renderPrint(computeTotals());
+          window.print();
+        });
+        document.getElementById('btnPreviewDownloadCsv').addEventListener('click', () => {
+          if (state.previewTab === 'penyumbang') exportPenyumbangCsv();
+          else if (state.previewTab === 'riwayat') exportDetailCsv();
+          else exportRekapCsv();
+        });
+
+        // Scanner modal events
+        document.getElementById('btnOpenScan').addEventListener('click', () => {
+          setScanStatus('');
+          document.getElementById('inputManualBarcode').value = '';
+          document.getElementById('scanModal').classList.add('open');
+        });
+        document.getElementById('btnCloseScan').addEventListener('click', () => {
+          stopCamera();
+          document.getElementById('scanModal').classList.remove('open');
+        });
+        document.getElementById('scanModal').addEventListener('click', e => {
+          if (e.target.id === 'scanModal') {
+            stopCamera();
+            e.target.classList.remove('open');
+          }
+        });
+        document.getElementById('btnStartCamera').addEventListener('click', startCameraScan);
+        document.getElementById('btnScanPhoto').addEventListener('click', () => document.getElementById('fileScanImage').click());
+        document.getElementById('fileScanImage').addEventListener('change', e => {
+          scanFromPhotoFile(e.target.files[0]);
+          e.target.value = '';
+        });
+        document.getElementById('btnApplyBarcode').addEventListener('click', () => {
+          const code = document.getElementById('inputManualBarcode').value.trim();
+          if (!code) return setScanStatus('Masukkan kode barcode terlebih dahulu.');
+          handleDetectedCode(code);
+        });
+        document.getElementById('inputManualBarcode').addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            const code = e.target.value.trim();
+            if (code) handleDetectedCode(code);
+          }
+        });
         document.getElementById('btnExportCsvTop').addEventListener('click', exportRekapCsv);
         document.getElementById('btnPrintTop').addEventListener('click', () => {
           renderPrint(computeTotals());
@@ -1901,7 +2628,9 @@
         });
 
         document.getElementById('btnExportRekapCsv').addEventListener('click', exportRekapCsv);
+        document.getElementById('btnExportPenyumbangCsv').addEventListener('click', exportPenyumbangCsv);
         document.getElementById('btnExportDetailCsv').addEventListener('click', exportDetailCsv);
+        document.getElementById('searchPenyumbang').addEventListener('input', () => renderPenyumbang(computeDonors()));
 
         document.getElementById('btnBackupJson').addEventListener('click', () => {
           const payload = { version: 1, exportedAt: new Date().toISOString(), settings: state.settings, entries: state.entries };
@@ -1976,7 +2705,11 @@
             if (idx !== -1) state.entries[idx] = Object.assign({}, state.entries[idx], { donor, item, qty, unit, date, note });
             toast('Catatan diperbarui.', 'success');
           } else {
-            state.entries.push({ id: genId(), donor, item, qty, unit, date, note, createdAt: Date.now() });
+            state.entries.push({ id: genId(), donor, item, qty, unit, date, note, barcode: state.currentBarcode || '', createdAt: Date.now() });
+            if (state.currentBarcode) {
+              state.barcodeMap[state.currentBarcode] = { item, unit };
+              saveBarcodeMap();
+            }
             toast('Masuk: ' + item + ' (' + formatNum(qty) + ' ' + unit + ')', 'success');
           }
 
@@ -2000,6 +2733,20 @@
 
         // Delegated actions
         document.body.addEventListener('click', e => {
+          const copyDonorBtn = e.target.closest('[data-copy-donor]');
+          if (copyDonorBtn) {
+            const key = copyDonorBtn.getAttribute('data-copy-donor');
+            const d = computeDonors().find(x => x.key === key);
+            if (d) copyTextRaw(buildDonorReceiptText(d), 'Rekap ' + d.donor + ' disalin!');
+            return;
+          }
+
+          if (e.target.closest('#btnClearBarcodeTag')) {
+            state.currentBarcode = '';
+            renderActiveBarcodeTag();
+            return;
+          }
+
           const sampleBtn = e.target.closest('[data-action-sample]');
           if (sampleBtn) return loadSample();
 
